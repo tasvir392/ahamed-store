@@ -35,24 +35,6 @@ window.addEventListener('scroll', () => {
     });
 });
 
-// Form submission handler
-document.querySelector('.contact-form').addEventListener('submit', function(e) {
-    e.preventDefault();
-    
-    // Get form values
-    const name = this.querySelector('input[type="text"]').value;
-    const email = this.querySelector('input[type="email"]').value;
-    const service = this.querySelector('select').value;
-    const message = this.querySelector('textarea').value;
-    
-    // Here you would typically send this data to a server
-    // For now, we'll just show an alert
-    alert(`Thank you, ${name}! Your message has been received. I'll get back to you at ${email} soon.`);
-    
-    // Reset form
-    this.reset();
-});
-
 // Add fade-in animation on scroll
 const observerOptions = {
     threshold: 0.1,

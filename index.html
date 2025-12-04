@@ -14,12 +14,34 @@
     <nav class="navbar">
         <div class="container">
             <div class="nav-wrapper">
-                <div class="logo">Ahamed<span class="logo-dot">.</span></div>
+                <div class="logo">
+                    <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gradient1" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#6366F1"/>
+                                <stop offset="1" stop-color="#8B5CF6"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Cursive A -->
+                        <path d="M 15 32 Q 14 30 16 28 L 19 10 Q 19.5 6 22 6 Q 24.5 6 25 10 L 28 28 Q 30 30 29 32 Q 28.5 33 27 32 L 26 28 L 24 18 L 23 22 L 22 18 L 20 28 L 19 32 Q 17.5 33 15 32 Z" 
+                              fill="url(#gradient1)"
+                              style="filter: drop-shadow(0px 2px 4px rgba(99, 102, 241, 0.3));"/>
+                        <!-- Decorative swirl at top -->
+                        <path d="M 20 6 Q 18 4 16 5 Q 15 6 16 7 Q 17 8 18.5 7" 
+                              stroke="url(#gradient1)" 
+                              stroke-width="1.5" 
+                              fill="none"
+                              stroke-linecap="round"/>
+                        <!-- Crossbar -->
+                        <ellipse cx="22" cy="20" rx="4" ry="1.5" fill="white" opacity="0.85"/>
+                    </svg>
+                    <span class="logo-text">Ahamed</span>
+                </div>
                 <ul class="nav-menu">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#pricing">Pricing</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#home"><span class="nav-icon">🏠</span><span class="nav-text">Home</span></a></li>
+                    <li><a href="#services"><span class="nav-icon">⚙️</span><span class="nav-text">Services</span></a></li>
+                    <li><a href="#pricing"><span class="nav-icon">💰</span><span class="nav-text">Pricing</span></a></li>
+                    <li><a href="#contact"><span class="nav-icon">📧</span><span class="nav-text">Contact</span></a></li>
                 </ul>
             </div>
         </div>
@@ -179,57 +201,27 @@
             <h2 class="section-title">Let's Work Together</h2>
             <p class="section-subtitle">Ready to bring your project to life? Get in touch!</p>
             
-            <div class="contact-content">
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div>
-                            <h4>Email</h4>
-                            <p>your.email@example.com</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">💼</div>
-                        <div>
-                            <h4>LinkedIn</h4>
-                            <p>linkedin.com/in/yourprofile</p>
-                        </div>
-                    </div>
-                    
-                    <div class="contact-item">
-                        <div class="contact-icon">🐙</div>
-                        <div>
-                            <h4>GitHub</h4>
-                            <p>github.com/yourusername</p>
-                        </div>
-                    </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h4>Email</h4>
+                    <p>your.email@example.com</p>
+                    <a href="mailto:your.email@example.com" class="btn btn-outline">Send Email</a>
                 </div>
-
-                <form class="contact-form">
-                    <div class="form-group">
-                        <input type="text" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <select required>
-                            <option value="">Select a Service</option>
-                            <option value="regular">Website - Regular</option>
-                            <option value="gold">Website - Gold</option>
-                            <option value="platinum">Website - Platinum</option>
-                            <option value="logo">Logo Design</option>
-                            <option value="poster">Poster Design</option>
-                            <option value="banner">Banner Design</option>
-                            <option value="other">Other</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <textarea placeholder="Tell me about your project" rows="5" required></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Send Message</button>
-                </form>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">🐦</div>
+                    <h4>X (Twitter)</h4>
+                    <p>@yourusername</p>
+                    <a href="https://x.com/yourusername" target="_blank" class="btn btn-outline">Message on X</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">💬</div>
+                    <h4>Facebook Messenger</h4>
+                    <p>Chat with me directly</p>
+                    <a href="https://m.me/yourusername" target="_blank" class="btn btn-outline">Message on FB</a>
+                </div>
             </div>
         </div>
     </section>

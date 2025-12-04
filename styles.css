@@ -57,6 +57,20 @@ body {
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo svg {
+    transition: transform 0.3s ease;
+}
+
+.logo:hover svg {
+    transform: rotate(-5deg) scale(1.05);
+}
+
+.logo-text {
     font-size: 24px;
     font-weight: 800;
     color: var(--primary-color);
@@ -77,16 +91,29 @@ body {
     text-decoration: none;
     font-weight: 500;
     transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .nav-menu a:hover {
     color: var(--primary-color);
 }
 
+.nav-icon {
+    font-size: 18px;
+}
+
 /* Hero Section */
 .hero {
-    padding: 140px 0 100px;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
 }
 
 .hero-content {
@@ -100,7 +127,7 @@ body {
     font-weight: 800;
     line-height: 1.2;
     margin-bottom: 24px;
-    color: var(--text-primary);
+    color: white;
 }
 
 .gradient-text {
@@ -113,13 +140,13 @@ body {
 .hero-subtitle {
     font-size: 24px;
     font-weight: 600;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.95);
     margin-bottom: 16px;
 }
 
 .hero-description {
     font-size: 18px;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.85);
     margin-bottom: 40px;
     line-height: 1.8;
 }
@@ -157,14 +184,15 @@ body {
 }
 
 .btn-secondary {
-    background: transparent;
+    background: white;
     color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+    border: 2px solid white;
 }
 
 .btn-secondary:hover {
-    background: var(--primary-color);
+    background: transparent;
     color: white;
+    border: 2px solid white;
 }
 
 .btn-outline {
@@ -180,8 +208,14 @@ body {
 
 /* Services Section */
 .services {
-    padding: 100px 0;
-    background: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    position: relative;
 }
 
 .section-title {
@@ -189,13 +223,13 @@ body {
     font-weight: 800;
     text-align: center;
     margin-bottom: 16px;
-    color: var(--text-primary);
+    color: white;
 }
 
 .section-subtitle {
     font-size: 18px;
     text-align: center;
-    color: var(--text-secondary);
+    color: rgba(255, 255, 255, 0.9);
     margin-bottom: 60px;
 }
 
@@ -207,10 +241,11 @@ body {
 
 .service-card {
     padding: 32px;
-    background: var(--bg-secondary);
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 12px;
     transition: all 0.3s ease;
-    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
 }
 
 .service-card:hover {
@@ -238,8 +273,14 @@ body {
 
 /* Pricing Section */
 .pricing {
-    padding: 100px 0;
-    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 18s ease infinite;
+    position: relative;
 }
 
 .pricing-grid {
@@ -250,12 +291,13 @@ body {
 }
 
 .pricing-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 16px;
     padding: 40px;
-    border: 2px solid var(--border-color);
+    border: 2px solid rgba(255, 255, 255, 0.3);
     transition: all 0.3s ease;
     position: relative;
+    backdrop-filter: blur(10px);
 }
 
 .pricing-card:hover {
@@ -336,9 +378,10 @@ body {
 .pricing-note {
     text-align: center;
     padding: 24px;
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     border-radius: 12px;
-    border: 2px solid var(--primary-color);
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
 }
 
 .pricing-note p {
@@ -349,72 +392,56 @@ body {
 
 /* Contact Section */
 .contact {
-    padding: 100px 0;
-    background: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 14s ease infinite;
+    position: relative;
 }
 
-.contact-content {
+.contact-grid {
     display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 60px;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px;
     max-width: 1000px;
     margin: 0 auto;
 }
 
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 32px;
+.contact-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 32px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
 }
 
-.contact-item {
-    display: flex;
-    gap: 20px;
-    align-items: flex-start;
-}
-
-.contact-icon {
-    font-size: 32px;
-}
-
-.contact-item h4 {
-    font-size: 18px;
-    font-weight: 700;
-    margin-bottom: 4px;
-    color: var(--text-primary);
-}
-
-.contact-item p {
-    color: var(--text-secondary);
-}
-
-.contact-form {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-}
-
-.form-group input,
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    padding: 14px 18px;
-    border: 2px solid var(--border-color);
-    border-radius: 8px;
-    font-size: 16px;
-    font-family: inherit;
-    transition: border-color 0.3s ease;
-}
-
-.form-group input:focus,
-.form-group select:focus,
-.form-group textarea:focus {
-    outline: none;
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
     border-color: var(--primary-color);
 }
 
-.form-group textarea {
-    resize: vertical;
+.contact-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.contact-card h4 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.contact-card p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    font-size: 15px;
 }
 
 /* Footer */
@@ -430,12 +457,35 @@ body {
     color: var(--text-secondary);
 }
 
+/* Gradient Animation */
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
+    .navbar {
+        padding: 12px 0;
+    }
+
     .nav-menu {
-        gap: 20px;
-        flex-wrap: wrap;
-        justify-content: center;
+        gap: 16px;
+    }
+
+    .nav-text {
+        display: none;
+    }
+
+    .nav-icon {
+        font-size: 22px;
     }
 
     .hero-title {
@@ -458,9 +508,8 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .contact-content {
+    .contact-grid {
         grid-template-columns: 1fr;
-        gap: 40px;
     }
 
     .hero {
